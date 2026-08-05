@@ -106,12 +106,18 @@ def front_desk_lookup(term):
     print(f"\n--- Performing lookup for '{term}' ---")
     find_students(term)
     find_teachers(term)
+def continue_menu():
+    print("Do you want to continue or quit?")
+    print("1. Continue")
+    print("q. Quit")
+    choice = input("Please enter your choice: ")
+    if choice.lower() == 'q':
+        print("thank you for using MSMS, GOODBYE!")
+        return False
+    return True
 
 def main():
     """Runs the main interactive menu for the receptionist."""
-
-    add_teacher("Dr. Keys", "Piano")
-    add_teacher("Ms. Fret", "Guitar")
 
     while True:
         print("\n===== Music School Front Desk =====")
@@ -128,54 +134,29 @@ def main():
             name = input("Please enter student name: ")
             instrument = input("Please enter instrument to enrol in: ")
             front_desk_register(name, instrument)
-            print("Do you want to continue or quit?")
-            print("1. Continue")
-            print("q. Quit")
-            choice = input("Please enter your choice: ")
-            if choice.lower() == 'q':
-                print("thank you for using MSMS, GOODBYE!")
+            if not continue_menu():
                 break
         elif choice == '2':
             try:
-                student_id = int(input("Please enter student ID: "))
+                student_id = int(input("Please enter stud1ent ID: "))
                 instrument = input("Please enter instrument to enrol in: ")
                 front_desk_enrol(student_id, instrument)
             except ValueError:
                 print("Invalid ID. Please Please enter a number.")
-            print("Do you want to continue or quit?")
-            print("1. Continue")
-            print("q. Quit")
-            choice = input("Please enter your choice: ")
-            if choice.lower() == 'q':
-                print("thank you for using MSMS, GOODBYE!")
+            if not continue_menu():
                 break
         elif choice == '3':
             term = input("Please enter search term: ")
             front_desk_lookup(term)
-            print("Do you want to continue or quit?")
-            print("1. Continue")
-            print("q. Quit")
-            choice = input("Please enter your choice: ")
-            if choice.lower() == 'q':
-                print("thank you for using MSMS, GOODBYE!")
+            if not continue_menu():
                 break
         elif choice == '4':
             list_students()
-            print("Do you want to continue or quit?")
-            print("1. Continue")
-            print("q. Quit")
-            choice = input("Please enter your choice: ")
-            if choice.lower() == 'q':
-                print("thank you for using MSMS, GOODBYE!")
+            if not continue_menu():
                 break
         elif choice == '5':
             list_teachers()
-            print("Do you want to continue or quit?")
-            print("1. Continue")
-            print("q. Quit")
-            choice = input("Please enter your choice: ")
-            if choice.lower() == 'q':
-                print("thank you for using MSMS, GOODBYE!")
+            if not continue_menu():
                 break
         elif choice.lower() == 'q':
             print("thank you for using MSMS, GOODBYE!")
@@ -184,4 +165,6 @@ def main():
             print("Invalid choice. Please try again.")
 
 if __name__ == "__main__":
+    add_teacher("Dr. Keys", "Piano")
+    add_teacher("Ms. Fret", "Guitar")
     main()
