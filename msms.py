@@ -209,12 +209,7 @@ def main():
             list_teachers()
             if not continue_menu():
                 break
-        if choice == '6':
-            name = input("Please enter teacher's name: ")
-            speciality = input("Please enter teacher's speciality: ")
-            front_desk_register(name, speciality)
-            if not continue_menu():
-                break
+
         #Exit the system
         elif choice.lower() == 'q':
             print("thank you for using MSMS, GOODBYE!")
