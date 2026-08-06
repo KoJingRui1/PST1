@@ -172,6 +172,7 @@ def main():
         print("3. Lookup Student or Teacher")
         print("4. (Admin) List all Students")
         print("5. (Admin) List all Teachers")
+        print("6. Register New teacher")
         print("q. Quit")
         
         choice = input("Please enter your choice: ")
@@ -206,6 +207,12 @@ def main():
         #List all Teachers
         elif choice == '5':
             list_teachers()
+            if not continue_menu():
+                break
+        if choice == '6':
+            name = input("Please enter teacher's name: ")
+            speciality = input("Please enter teacher's speciality: ")
+            front_desk_register(name, speciality)
             if not continue_menu():
                 break
         #Exit the system
