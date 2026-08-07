@@ -179,36 +179,49 @@ def main():
         #register new student
         if choice == '1':
             print("\n ===Register New Student===")
+            #Input Student Name and the first instrument to enrol in
             name = input("Please enter student name: ")
             instrument = input("Please enter instrument to enrol in: ")
+            #Make a confirmation before register
             print("Student Name:",name)
             print("The instrument to enrol in:", instrument)
             print("Is this correct? (y if yes)")
+            #Enter the choice
             choice = input("Please enter: ")
             if choice.lower() == "y":
+                #Make registeration with the function we made before
                 front_desk_register(name, instrument)
             else:
+                #Cancel the progress
                 print("The student is NOT registered")
             if not continue_menu():
                 break
         #enrol existing student
+#enrol existing student
         elif choice == '2':
             print("\n ===Enrol Existing Student===")
             try:
-                student_id = input("Please enter stud1ent ID: ")
-                find_students(student_id)
+                student_id = int(input("Please enter student ID: "))
+                #search the student ID exist first
+                if find_student_by_id(student_id) is None:
+                    raise ValueError
+                #search the information of the student before enrolment
+                find_students(str(student_id))
                 print("Is this student? (y for yes)")
-                choice = input("Please enter you choice.")
+                #Make confirmation
+                choice = input("Please enter your choice: ") 
                 if choice.lower() == "y":
                     instrument = input("Please enter instrument to enrol in: ")
                     front_desk_enrol(student_id, instrument)
                 else:
                     print("The enrolment progress is CANCELLED.")
+            #cancel the progress if the student ID don't exist
             except ValueError:
-                print("Invalid ID. Please Please enter a number.")
+                print("Invalid ID. Please enter a valid and existing number.")
+                
             if not continue_menu():
                 break
-        #Lookup Student or Teacher
+        #Lookup Student or Teachers
         elif choice == '3':
             print("\n ===Lookup Student or Teacher===")
             term = input("Please enter search term: ")
