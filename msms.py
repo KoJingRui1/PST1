@@ -166,7 +166,7 @@ def main():
     #loop, if the user does not quit, it will not exit by itself
     while True:
         #main menu
-        print("\n===== Music School Front Desk =====")
+        print("\n ===== Music School Front Desk =====")
         print("1. Register New Student")
         print("2. Enrol Existing Student")
         print("3. Lookup Student or Teacher")
@@ -178,38 +178,55 @@ def main():
         choice = input("Please enter your choice: ")
         #register new student
         if choice == '1':
+            print("\n ===Register New Student===")
             name = input("Please enter student name: ")
             instrument = input("Please enter instrument to enrol in: ")
-            front_desk_register(name, instrument)
+            print("Student Name:",name)
+            print("The instrument to enrol in:", instrument)
+            print("Is this correct? (y if yes)")
+            choice = input("Please enter: ")
+            if choice.lower() == "y":
+                front_desk_register(name, instrument)
+            else:
+                print("The student is NOT registered")
             if not continue_menu():
                 break
         #enrol existing student
         elif choice == '2':
+            print("\n ===Enrol Existing Student===")
             try:
-                student_id = int(input("Please enter stud1ent ID: "))
-                instrument = input("Please enter instrument to enrol in: ")
-                front_desk_enrol(student_id, instrument)
+                student_id = input("Please enter stud1ent ID: ")
+                find_students(student_id)
+                print("Is this student? (y for yes)")
+                choice = input("Please enter you choice.")
+                if choice.lower() == "y":
+                    instrument = input("Please enter instrument to enrol in: ")
+                    front_desk_enrol(student_id, instrument)
+                else:
+                    print("The enrolment progress is CANCELLED.")
             except ValueError:
                 print("Invalid ID. Please Please enter a number.")
             if not continue_menu():
                 break
         #Lookup Student or Teacher
         elif choice == '3':
+            print("\n ===Lookup Student or Teacher===")
             term = input("Please enter search term: ")
             front_desk_lookup(term)
             if not continue_menu():
                 break
         #List all students
         elif choice == '4':
+            print("\n ===Students List===")
             list_students()
             if not continue_menu():
                 break
         #List all Teachers
         elif choice == '5':
+            print("\n ===Teachers List===")
             list_teachers()
             if not continue_menu():
                 break
-
         #Exit the system
         elif choice.lower() == 'q':
             print("thank you for using MSMS, GOODBYE!")
