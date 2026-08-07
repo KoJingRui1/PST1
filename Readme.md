@@ -36,8 +36,9 @@ After you finish every function, there will be a question asking if you want to 
 The registration for the teachers are not provided, please go to the end of the file and you will see a code like this.  
 
 ```python
-if __name__ == "__main__": 
-    add_teacher("Dr. John", "Violin") 
+if __name__ == "__main__":
+    add_teacher("Dr. Keys", "Piano")
+    add_teacher("Ms. Fret", "Guitar")
     main()
 ```
 
