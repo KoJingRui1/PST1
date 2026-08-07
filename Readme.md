@@ -25,7 +25,7 @@ The first function is for you to register for a student, enter student name and 
 
 The second function is the enrol existing student, you can enroll an instrument for any of the students that had been register, just need to enter their ID, and enrolled for them.  To search for their ID, just use the third or the fourth function.  Same as the first function, make a confirmation before confirm, enter y to continue, and enter any other key to cancel.  Don't enrol for the wrong student.
 
-The third function is to find a student or a teacher with their ID, name, speciality or instrument that they are enrolled in, just use it to search any students or teachers in the school
+The third function is to find a student or a teacher with their ID, name, speciality or instrument that they are enrolled in, just use it to search any students or teachers in the school.
 
 The fourth and the fifth function is for you to get all the students or the teachers in the list.
 
@@ -33,16 +33,22 @@ Press q to quit the program.
 
 After you finish every function, there will be a question asking if you want to quit the program or continue.  Actually you can enter anything except q to quit, but if you really don't know what to enter, just enter 1.  If you want to continue, you will go to the main menu.
 
-The registration for the teachers are not provided, please go to the end of the file and you will see a code like this.
-if __name__ == "__main__":
-    add_teacher("Dr. Keys", "Piano")
-    add_teacher("Ms. Fret", "Guitar")
+The registration for the teachers are not provided, please go to the end of the file and you will see a code like this.  
+
+```python
+if __name__ == "__main__": 
+    add_teacher("Dr. John", "Violin") 
     main()
+```
+
 This is just a front_desk program, so add a teacher by using the front desk is not available, so just adding codes here, as an example, if there is one teacher in the class name Dr. John and his speciality is Violin, just add:
-if __name__ == "__main__":
-    add_teacher("Dr. John", "Violin")
+
+```python
+if __name__ == "__main__": 
+    add_teacher("Dr. John", "Violin") 
     main()
-and that is the best way to add new teachers
+```
+and that is the best way to add new teachers  
 
 
 That's all, please enjoy the program.
