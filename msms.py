@@ -172,7 +172,6 @@ def main():
         print("3. Lookup Student or Teacher")
         print("4. (Admin) List all Students")
         print("5. (Admin) List all Teachers")
-        print("6. Register New teacher")
         print("q. Quit")
         
         choice = input("Please enter your choice: ")

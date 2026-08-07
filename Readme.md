@@ -6,6 +6,8 @@ This program is built base on python version 3.10.11, it is best to use the same
 
 This program is made by Ko Jing Rui from Monash University Malaysia, this is my FIT1056 individual project.
 
+The github link is https://github.com/KoJingRui1/PST1
+
 To start the program, open the MSMS.py file, ignore the main.py file.
 
 ===== Music School Front Desk =====
