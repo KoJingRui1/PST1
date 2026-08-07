@@ -101,7 +101,7 @@ def find_teachers(term):
             #Add the teacher to the result list if any search condition matches
             result.append(teacher)
     if len(result) == 0:
-            #Show none if there is no student match 
+            #No match
         print("No match found")
     else:
         for teacher in result:
@@ -197,7 +197,6 @@ def main():
             if not continue_menu():
                 break
         #enrol existing student
-#enrol existing student
         elif choice == '2':
             print("\n ===Enrol Existing Student===")
             try:
